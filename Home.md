@@ -20,26 +20,26 @@ The LG QCircle design template provides a library file. In this library, the fol
 ### What kind of templates does the library support?
 The LG QCircle design template provides 5 circle layouts as follows: (The title bar and the back button can be added according to developer's choices.)
 
-1. Empty content
+1. Empty content<BR>
 This provides an empty circle space. Any View can be added to this area. 
 However, even though the visible part is a circle, the actual content is a squared figure, so the Views on the four corners can be invisible. To avoid this, place important content away from the four corners when adding a View to the content area.
 
-2. Content with a horizontal sidebar
+2. Content with a horizontal sidebar<BR>
 This is a circle space with a sidebar on the left. The width of this sidebar can be adjusted.
 Any View can be added to both sides of the sidebar and the content area. The sidebar and the content area is simply meant to divide the space, the actual space for content is not important. 
 As with the Empty content, avoid putting important content on the four corners of the square.
 
-3. Content with a vertical sidebar
+3. Content with a vertical sidebar<BR>
 This is a circle space with a sidebar on the upper part. The height of this sidebar can be adjusted.
 Any View can be added to both sides of the sidebar and the content area. The sidebar and the content area is simply meant to divide the space, the actual space for content is not important. 
 As with the Empty content, avoid putting important content on the four corners of the square.
 
-4. Content with two top bars
+4. Content with two top bars<BR>
 This is a circle space with two top bars divided in half equally. The height of this sidebar can be adjusted, but the width for two spaces cannot be changed.
 This layout consists of three spaces - two top bars and one content area. Any View can be added to each space. The sidebar and the content area is simply meant to divide the space, the actual space for content is not important. 
 As with the Empty content, avoid putting important content on the four corners of the square.
 
-5. Content with two sidebars
+5. Content with two sidebars<BR>
 This is a circle space with two sidebars on the left and right sides. The width of these sidebars cannot be adjusted.
 This layout consists of three spaces - two sidebars and one content area. Any View can be added to each space. However, because these sidebars are limited in size, they cannot show much content.
 As with the Empty content, avoid putting important content on the four corners of the square.
