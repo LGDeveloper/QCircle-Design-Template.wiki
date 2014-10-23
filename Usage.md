@@ -1,4 +1,5 @@
 > For a reference guide about the LG QCircle design template library, see the API reference guide included in the design template compressed file.
+
 > When an error occurred while using the LG QCircle design template library, a ‘warning’ appears on the Android logcat, reference the log when application of the design templates does not work
 
 ## Setting a Template
@@ -21,16 +22,16 @@ Usable layout is defined in the `TemplateType` class. The following table shows 
 
 Constants | Circle Layout
 ------------ | -------------
-TemplateType.CIRCLE_EMPTY |Empty content
-TemplateType.CIRCLE_HORIZONTAL |Content with a horizontal sidebar
-TemplateType.CIRCLE_VERTICAL | Content with a vertical sidebar
-TemplateType.CIRCLE_COMPLEX | Content with two tobbars
-TemplateType.CIRCLE_SIDEBAR | Content with two sidebars
+`TemplateType.CIRCLE_EMPTY` | Empty content
+`TemplateType.CIRCLE_HORIZONTAL` |Content with a horizontal sidebar
+`TemplateType.CIRCLE_VERTICAL` | Content with a vertical sidebar
+`TemplateType.CIRCLE_COMPLEX` | Content with two tobbars
+`TemplateType.CIRCLE_SIDEBAR` | Content with two sidebars
 
 In order to show the circular layout, use `setContentView()` in Android Activity. QCircle template library has an API, `getView()`, which returns the View of the created template. 
 The following codes will set the view in your Activity.
 
-```
+```java
 setContentView(Template.getView());
 ```
 
@@ -43,7 +44,7 @@ Once it adds a title bar to the circle layout, the title appears at the top of Q
 
 To add a title bar, use the following code.
 
-```
+```java
 template.setTitle("My Title", 0.3f);
 ```
 
@@ -58,7 +59,7 @@ Since the background of the title bar is transparent, the background picture is 
 When you want to use a complex layout that includes an image, etc. instead of a text on the title bar, create a XML layout file or generate a layout with Java code and apply it to the title. 
 The following code is for applying a XML layout file to the title.
 
-```
+```java
 View titleView = (View) getLayoutInflater().inflate(R.layout.titlebar, null); 
 template.setTitle(titleView, 0.3f);
 ```
@@ -71,7 +72,7 @@ If you tap this back button, it shuts down the current Activity.
 
 To add a back button, use the following code:
 
-```
+```java
 template.setBackbutton();
 ```
 
@@ -92,7 +93,7 @@ There is a content area and a sidebar on a circle layout provided in the QCircle
 This section explains how to add content to the content area or sidebars on the layout.
 
 ### Customizing layout
-1. Adjusting the size of sidebar
+1. Adjusting the size of sidebar<BR>
 There is a content area and a sidebar on the circle layout. Each space can be modified according to the developer’s preference. 
 
 QCircle design template provides the API that controls the space ratio between the sidebar and the content area when using content layouts with a horizontal sidebar, a vertical sidebar, and two top bars. 
@@ -107,9 +108,10 @@ The first parameter is the sidebar ratio. This ratio does not relate to the enti
 If you use the content with a horizontal sidebar, the ratio is about the width of the sidebar and if you use either the content with a vertical sidebar or the content with two top bars, then the ratio is about the height of the sidebar. 
 
 > The above method references the properties of circle layout when called. Therefore, the sidebar space ratio will not change by adding a title bar or a back button after the above method is called. 
+
 > If you want to change the sidebar ratio according to the rest of circle content area after you add a title bar or a back button, call the above method again.
 
-2. Setting the UI properties per area
+2. Setting the UI properties per area<BR>
 The content area and the sidebar belong to the `RelativeLayout`. `QCircleTemplate` provides the API that returns `RelativeLayout` in order for developers to modify each area for themselves.
 
 The following code imports the`RelativeLayout` for the main content area.
@@ -150,7 +152,7 @@ side1.setLayoutParams(params);
 You must be careful when changing layout parameters of each area using the Android API.
 The layout can be twisted when changed by developers because the circle layout that LG QCircle design template provides configures the layout parameters in order for each area to be positioned properly.
 
-3. Setting the entire background
+3. Setting the entire background<BR>
 You can specify the background for each area by using the method described above. However, even if you use `TemplateTag.CONTENT`, it does not affect the title bar or the back button's area. If you want to set a background for the entire QuickCircle including the title bar and the back button, use the following code:
 
 ```java
