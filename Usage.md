@@ -93,7 +93,8 @@ There is a content area and a sidebar on a circle layout provided in the QCircle
 This section explains how to add content to the content area or sidebars on the layout.
 
 ### Customizing layout
-1. Adjusting the size of sidebar<BR>
+**Adjusting the size of sidebar**
+
 There is a content area and a sidebar on the circle layout. Each space can be modified according to the developer’s preference. 
 
 QCircle design template provides the API that controls the space ratio between the sidebar and the content area when using content layouts with a horizontal sidebar, a vertical sidebar, and two top bars. 
@@ -111,7 +112,8 @@ If you use the content with a horizontal sidebar, the ratio is about the width o
 
 > If you want to change the sidebar ratio according to the rest of circle content area after you add a title bar or a back button, call the above method again.
 
-2. Setting the UI properties per area<BR>
+**Setting the UI properties per area**
+
 The content area and the sidebar belong to the `RelativeLayout`. `QCircleTemplate` provides the API that returns `RelativeLayout` in order for developers to modify each area for themselves.
 
 The following code imports the`RelativeLayout` for the main content area.
@@ -152,7 +154,8 @@ side1.setLayoutParams(params);
 You must be careful when changing layout parameters of each area using the Android API.
 The layout can be twisted when changed by developers because the circle layout that LG QCircle design template provides configures the layout parameters in order for each area to be positioned properly.
 
-3. Setting the entire background<BR>
+**Setting the entire background**
+
 You can specify the background for each area by using the method described above. However, even if you use `TemplateTag.CONTENT`, it does not affect the title bar or the back button's area. If you want to set a background for the entire QuickCircle including the title bar and the back button, use the following code:
 
 ```java
@@ -206,169 +209,3 @@ template.setFullscreenIntent(intent);
 You should first select the Activity to run as full screen. In order to use a new Activity, first make the Activity in the application and then create an `Intent` that runs the Activity as shown above. 
 `QCircleTemplate` does not care which `Intent` is set, it just runs it by using `startActivity()`. Therefore, the information and properties of `Intent` that you want to run should be set in your application. 
 
-# Extra Tips
-##Adding a Custom Layout
-LG QCircle design template provides 5 circle layouts by default. 
-Besides these, users can add custom layouts to the template. In order to add custom layouts, the following are required:
-* Layout XML file
-* The resource files used on the layout (such as image, text, animations, etc.)
-
-###Creating a custom layout
-To make a layout XML file for LG QCircle design template, you must include the required UI component. 
-A circle layout of LG QCircle design template consists of the following required items:
-[picture]
-
-Required Layout	| Type | ID
-----------------|------|----
-Entire Layout | FrameLayout | `root`
-Circle Layout | RelativeLayout | `circlelayout`
-Circle Content | RelativeLayout | `content`
-Circle Hole Image | any | `circle`
-
-`root`, `circlelayout`, and `content` are the ID of each layout. `root` is a `FrameLayout`, and others are `RelativeLayout`s. 
-`content` has the same height as the `circlelayout` when there is no title bar or back button. In the content, there can be a content area or a sidebar. If you use the `getLayoutById(TemplateTag.CONTENT)` from `QCircleTemplate`, you can obtain the total circle content area, in other words, `content`. 
-
-The custom layout must have the above layout structure. Each type and ID of layouts should also be the same as above. 
-Also, if you overlap the image with a hole in the center to the squared `circlelayout` to make a circle, the image must be under `root` and have its ID assigned as '`circle`'. Otherwise, the layout can be twisted because the overlapped image cannot be processed when the circle layout is moved according to the QuickCircle's position information of each model.
-
-There is no specific rule for the layout or the UI component in `content`. However, when you need to get the content area or a sidebar in `content` using the `getLayoutById()`, you should make each layout as `RelativeLayout`. In addition, when you need to use the ID defined in the `TemplateTag`, the ID for the content area should be specified as ‘`main`’ and the ID for the sidebar should be specified as ‘`side1`’ or ‘`side2`’.
-
-The following is the custom XML file with four parts: 
-```XML
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/background_dark" >
-
-    <RelativeLayout
-        android:id="@+id/circlelayout"
-        android:layout_width="@dimen/square_size"
-        android:layout_height="@dimen/square_size"
-        android:layout_gravity="center_horizontal"
-        android:background="@android:color/background_light"
-        android:gravity="center_horizontal" >
-
-        <!-- child #1: Title -->
-        <!-- child #2: content -->
-        <RelativeLayout
-            android:id="@+id/content"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_centerHorizontal="true"
-            android:gravity="center_vertical"
-            android:padding="@dimen/margin" >
-        
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                >
-                <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:layout_weight="1"
-                >
-	            <RelativeLayout
-	                android:id="@+id/main"
-	                android:layout_width="match_parent"
-	                android:layout_height="match_parent"
-	                android:gravity="center_vertical"
-	                android:layout_weight="1" 	     
-                   >
-	            </RelativeLayout>
-	            <RelativeLayout
-	                android:id="@+id/side1"
-	                android:layout_width="match_parent"
-	                android:layout_height="match_parent"
-	                android:gravity="center_vertical"
-	                android:layout_weight="1" 
-                    >
-	            </RelativeLayout>
-	        </LinearLayout>
-	        <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:layout_weight="1"
-                >
-	            <RelativeLayout
-	                android:id="@+id/side2"
-	                android:layout_width="match_parent"
-	                android:layout_height="match_parent"
-	                android:gravity="center_vertical"
-	                android:layout_weight="1"
-                   >
-	            </RelativeLayout>
-	            <RelativeLayout
-	                android:id="@+id/side3"
-	                android:layout_width="match_parent"
-	                android:layout_height="match_parent"
-	                android:gravity="center_vertical"
-	                android:layout_weight="1"
-                   >
-	            </RelativeLayout>
-	        </LinearLayout>
-	        </LinearLayout>
-        </RelativeLayout>
-        
-        <!--  child #3: Button -->
-    </RelativeLayout>
-
-    <View
-        android:id="@+id/circle"
-        android:layout_width="@dimen/square_size"
-        android:layout_height="@dimen/square_size"
-        android:layout_gravity="center_horizontal"
-        android:background="@drawable/circlebackground" />
-
-</FrameLayout>
-```
-
-### Using a custom layout in applications
-In order to apply a custom layout to the application, you must include the created XML layout file and other resource files in the *res* directory in the application. 
-
-Use the following code to apply the created layout to the `QCircleTemplate`.
-
-```java
-QCircleTemplate template = new QCircleTemplate(
-                                           this, 
-                                           R.layout.circle_custom
-                                 );
-```
-
-There are four areas in this layout, each area's IDs are `main`, `side1`, `side2`, and `side3`.  
-`main`, `side1`, and `side2` are the defined value in the `TemplateTag`, so you can use the method explained in the previous chapter. However, because the `side3` is the newly added ID, it cannot be used in the `TemplateTag` and you should get the layout by its ID.
-
-The following code adds text lines in four areas:
-
-```java
-RelativeLayout main = template.getLayoutById(TemplateTag.CONTENT_MAIN);
-TextView text1 = new TextView(this); 
-text1.setText("main");
-main.addView(text1);
-		
-RelativeLayout side1 = 
-                template.getLayoutById(TemplateTag.CONTENT_SIDE_1);
-TextView text2 = new TextView(this); 
-text2.setText("side1");
-side1.addView(text2);
-		
-RelativeLayout side2 = 
-                template.getLayoutById(TemplateTag.CONTENT_SIDE_2);
-TextView text3 = new TextView(this); 
-text3.setText("side2");
-side2.addView(text3);
-
-RelativeLayout side3 = template.getLayoutById(R.id.side3);
-TextView text4 = new TextView(this); 
-text4.setText("side3");
-side3.addView(text4);
-```
-
-As shown above, the ID, `side3` that is not supported in the `TemplateTag` is input in the `getLayoutById()` directly. 
-
-The image when the custom layout is actually applied is as follows: To distinguish four areas, different colors are used on each area, and the size and position of the text are adjusted.
-[picture]
