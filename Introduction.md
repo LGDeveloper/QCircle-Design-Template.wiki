@@ -1,6 +1,5 @@
 Welcome to the QCircle-Design-Template wiki!
 
-# Introduction
 ## LG QCircle Design Template Overview
 In order to develop an application for LG QuickCircle, you have to use the LG QCircle SDK.
 The LG QCircle SDK provides the broadcast intents and QuickCircle position information, but it does not provide the circle layout to display on QuickCircle. Therefore, the developer should design a circle layout and display the layout based on the position information of QuickCircle per model.
