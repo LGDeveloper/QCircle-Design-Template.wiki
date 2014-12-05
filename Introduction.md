@@ -14,7 +14,6 @@ The LG QCircle design template library provides the layout designs and basic UI 
 The LG QCircle design template provides a library file. In this library, the following features can be used:
 * Applying various circle layouts on application for QuickCircle
 * Automatically displaying layouts on QuickCircle's position per model
-* Receiving and processing QuickCircle broadcast intent
 
 ### What kind of templates does the library support?
 The LG QCircle design template provides 5 circle layouts as follows: (The title bar and the back button can be added according to developer's choices.)
