@@ -25,7 +25,7 @@ Constants | Circle Layout
 `TemplateType.CIRCLE_EMPTY` | Empty content
 `TemplateType.CIRCLE_HORIZONTAL` |Content with a horizontal sidebar
 `TemplateType.CIRCLE_VERTICAL` | Content with a vertical sidebar
-`TemplateType.CIRCLE_COMPLEX` | Content with two tobbars
+`TemplateType.CIRCLE_COMPLEX` | Content with two topbars
 `TemplateType.CIRCLE_SIDEBAR` | Content with two sidebars
 
 In order to show the circular layout, use `setContentView()` in Android Activity. QCircle template library has an API, `getView()`, which returns the View of the created template. 
