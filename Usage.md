@@ -50,8 +50,8 @@ template.setTitle("My Title", 0.3f);
 
 The first parameter is the text which appears as the title bar, the second parameter is a ratio of title bar's height. The ratio of title bar height refers to the ratio between the occupied height by the title bar and the entire height of QuickCircle. If this value is not entered, then the default value of 20% is used (LG QCircle UI/UX guide presents this value). 
 
-The title bar added to the content layout with a horizontal sidebar is as follows:
-[picture]
+The title bar added to the content layout with a horizontal sidebar is as follows:<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_side_title.png)
 
 The height of the left sidebar and the height of the main content window are adjusted automatically to avoid overlapping with the title bar. 
 Since the background of the title bar is transparent, the background picture is displayed below the title bar, as well when any background color or picture is applied for the entire QuickCircle. 
@@ -76,11 +76,11 @@ To add a back button, use the following code:
 template.setBackbutton();
 ```
 
-The added back button to the content layout with a horizontal sidebar is as follows:
-[picture]
+The added back button to the content layout with a horizontal sidebar is as follows:<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_side_backbtn.png)
 
-The added title bar and a back button to the content layout with a horizontal sidebar are as follows:
-[picture]
+The added title bar and a back button to the content layout with a horizontal sidebar are as follows:<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_side_title_backbtn.png)
 
 The height of the left sidebar and the height of the main content window are adjusted automatically to avoid overlapping with the title bar. 
 
@@ -170,8 +170,8 @@ template.setBackgroundDrawable(mypic, true);
 The first parameter refers to the color or image source to be applied to the background, the second parameter refers to a flag to make the back button background transparent. 
 The title bar area is set to be transparent by default. If you specified a custom title using the `setTitle(View view, Context context)`, then the title's background should be set to be transparent to apply the above code.
 
-The following image shows the content layout with a horizontal sidebar that applied the entire background image. To display the sidebar's position, it paints a translucent color on the sidebar.
-[picture]
+The following image shows the content layout with a horizontal sidebar that applied the entire background image. To display the sidebar's position, it paints a translucent color on the sidebar.<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/layout_side_background.png)
 
 ### Adding content
 The information provided by the application should be output on the content area or the sidebar of the circle layout.
@@ -192,8 +192,8 @@ RelativeLayout side1 = template.getLayoutById(TemplateTag.CONTENT_SIDE_1);
 side1.setBackgroundResource(R.drawable.sidebarimg);
 ```
 
-The image below shows that a content layout with a horizontal sidebar which has an icon on the sidebar as well as the text and a button on the content area.
-[picture]
+The image below shows that a content layout with a horizontal sidebar which has an icon on the sidebar as well as the text and a button on the content area.<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_content.png)
 
 ## Others
 ### Setting an Intent for full screen 
@@ -208,4 +208,3 @@ template.setFullscreenIntent(intent);
 
 You should first select the Activity to run as full screen. In order to use a new Activity, first make the Activity in the application and then create an `Intent` that runs the Activity as shown above. 
 `QCircleTemplate` does not care which `Intent` is set, it just runs it by using `startActivity()`. Therefore, the information and properties of `Intent` that you want to run should be set in your application. 
-
