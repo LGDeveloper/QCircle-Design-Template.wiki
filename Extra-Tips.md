@@ -6,8 +6,8 @@ Besides these, users can add custom layouts to the template. In order to add cus
 
 ### Creating a custom layout
 To make a layout XML file for LG QCircle design template, you must include the required UI component. 
-A circle layout of LG QCircle design template consists of the following required items:
-[picture]
+A circle layout of LG QCircle design template consists of the following required items:<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/layout_structure.png)
 
 Required Layout	| Type | ID
 ----------------|------|----
@@ -161,5 +161,5 @@ side3.addView(text4);
 
 As shown above, the ID, `side3` that is not supported in the `TemplateTag` is input in the `getLayoutById()` directly. 
 
-The image when the custom layout is actually applied is as follows: To distinguish four areas, different colors are used on each area, and the size and position of the text are adjusted.
-[picture]
+The image when the custom layout is actually applied is as follows: To distinguish four areas, different colors are used on each area, and the size and position of the text are adjusted.<P>
+![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_userdefined_layout.png)
