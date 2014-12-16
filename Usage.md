@@ -208,3 +208,13 @@ template.setFullscreenIntent(intent);
 
 You should first select the Activity to run as full screen. In order to use a new Activity, first make the Activity in the application and then create an `Intent` that runs the Activity as shown above. 
 `QCircleTemplate` does not care which `Intent` is set, it just runs it by using `startActivity()`. Therefore, the information and properties of `Intent` that you want to run should be set in your application. 
+
+### Unregister Broadcast Receiver ###
+BroadcastReceiver for cover events is registered automatically in the library, but you have to *unregister* it by yourself. Add the following lines to your Activity for QuickCircle.
+
+```java
+protected void onDestroy() {
+   template.unregisterReceiver();
+   super.onDestory();
+}
+```
