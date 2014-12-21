@@ -23,13 +23,13 @@ This provides an empty circle space. Any View can be added to this area.
 However, even though the visible part is a circle, the actual content is a squared figure, so the Views on the four corners can be invisible. To avoid this, place important content away from the four corners when adding a View to the content area.<P>
 ![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/layout_empty.png)
 
-2. Content with a horizontal sidebar<BR>
+2. Content with a vertical sidebar<BR>
 This is a circle space with a sidebar on the left. The width of this sidebar can be adjusted.
 Any View can be added to both sides of the sidebar and the content area. The sidebar and the content area is simply meant to divide the space, the actual space for content is not important. 
 As with the Empty content, avoid putting important content on the four corners of the square.<P>
 ![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/layout_side1.png)
 
-3. Content with a vertical sidebar<BR>
+3. Content with a horizontal sidebar<BR>
 This is a circle space with a sidebar on the upper part. The height of this sidebar can be adjusted.
 Any View can be added to both sides of the sidebar and the content area. The sidebar and the content area is simply meant to divide the space, the actual space for content is not important. 
 As with the Empty content, avoid putting important content on the four corners of the square.<P>
