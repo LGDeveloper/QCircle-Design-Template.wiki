@@ -73,7 +73,7 @@ If you tap this back button, it shuts down the current Activity.
 To add a back button, use the following code:
 
 ```java
-template.setBackbutton();
+template.setBackButton();
 ```
 
 The added back button to the content layout with a horizontal sidebar is as follows:<P>
@@ -195,12 +195,37 @@ side1.setBackgroundResource(R.drawable.sidebarimg);
 The image below shows that a content layout with a horizontal sidebar which has an icon on the sidebar as well as the text and a button on the content area.<P>
 ![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_content.png)
 
+
+## Registering and Unregistering a BroadcastReceiver
+Quick Circle applications run circle activity or full screen activity depending on cover events they received. To receive cover events, you have to implement and register a `BroadcastReceiver`. Fortunately, QCircle design template provides a basic `BroadcastReceiver`; you do not need to implement it. 
+Add the following code into your application to register and unregister the `BroadcastReceiver` in QCircle design template.
+
+```java
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+super.onCreate(savedInstanceState);
+...
+    template.registerIntentReceiver();
+...
+}
+
+@Override
+protected void onDestroy() {
+super.onDestroy();
+...
+template.unregisterReceiver();
+}
+```
+
+Of course, you can use your own `BroadcastReceiver`. 
+
 ## Others
 ### Setting an Intent for full screen 
 The application for LG QuickCircle has to display a circle layout when the QuickCircle case is closed, and display a full screen layout when the case is open. 
 LG QCircle design template enables running a specific `Intent` when the case is open. When this `Intent` is a general Android's Activity, it runs as full screen by default.
 
 You can set which `Intent` to run by using the following code:
+
 ```java
 Intent intent = new Intent(this, FullActivity.class);
 template.setFullscreenIntent(intent);
@@ -209,12 +234,25 @@ template.setFullscreenIntent(intent);
 You should first select the Activity to run as full screen. In order to use a new Activity, first make the Activity in the application and then create an `Intent` that runs the Activity as shown above. 
 `QCircleTemplate` does not care which `Intent` is set, it just runs it by using `startActivity()`. Therefore, the information and properties of `Intent` that you want to run should be set in your application. 
 
-### Unregister Broadcast Receiver ###
-BroadcastReceiver for cover events is registered automatically in the library, but you have to *unregister* it by yourself. Add the following lines to your Activity for QuickCircle.
+### Using QCircleDialog
+When you want to open a dialog in Quick Circle, you have to move the dialog to display it in Quick Circle, in general. To solve this inconvenience, QCircle design template provides dialog template for Quick Circle - `QCircleDialog`.
+
+You can create a Circle Dialog instance using a Builder. The following code shows how to create a single-button dialog with title, text message and image. 
 
 ```java
-protected void onDestroy() {
-   template.unregisterReceiver();
-   super.onDestory();
-}
+QCircleDialog dialog = new QCircleDialog.Builder()
+      .setTitle("Dialog")
+       .setText("Hello")
+       .setImage(getResources().getDrawable(R.drawable.ic_launcher))
+       .setMode(QCircleDialog.DialogMode.Ok)
+       .create();
+
+dialog.show(MainActivity.this, template);
 ```
+
+![](https://raw.githubusercontent.com/LGDeveloper/QCircle-Design-Template/master/wiki-images/ex_dialog.png)<P>
+
+`QCircleDialog` has various modes. Set the mode of your dialog using `setMode`, and then the basic buttons will appear depending on the mode. Functions for buttons can be modified if you want. For detailed information, see API references.
+
+> QCircleDialog is contributed by Yoav Stan ([+YoavSternberg](https://plus.google.com/+YoavSternberg)). Thank him.
+> You can also provide your component to QCircle Design Template. See Contributing to QCircle Design Template.
