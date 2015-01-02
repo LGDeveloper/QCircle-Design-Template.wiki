@@ -163,3 +163,8 @@ As shown above, the ID, `side3` that is not supported in the `TemplateTag` is in
 
 The image when the custom layout is actually applied is as follows: To distinguish four areas, different colors are used on each area, and the size and position of the text are adjusted.<P>
 ![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_userdefined_layout.png)
+
+### Contributing to QCircle Design Template
+Source code of QCircle design template is opened to public.
+We are waiting for helpful features for people who are going to develop Quick Circle applications.
+See [Contributor License Agreement](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/ContributorLicenseAgreement.txt)
