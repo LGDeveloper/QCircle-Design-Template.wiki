@@ -61,8 +61,7 @@ When you want to use a complex layout that includes an image, etc. instead of a 
 The following code is for applying a XML layout file to the title.
 
 ```java
-View titleView = (View) getLayoutInflater().inflate(R.layout.titlebar, null); 
-template.setTitle(titleView, 0.3f);
+mTitle.setView(titleView);
 ```
 
 ### Adding a back button
@@ -74,7 +73,8 @@ If you tap this back button, it shuts down the current Activity.
 To add a back button, use the following code:
 
 ```java
-template.setBackButton();
+QCircleBackbutton mBackbutton;
+mBackbutton = new QCircleBackbutton(this);
 ```
 
 The added back button to the content layout with a horizontal sidebar is as follows:<P>
