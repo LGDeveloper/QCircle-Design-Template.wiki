@@ -45,7 +45,8 @@ Once it adds a title bar to the circle layout, the title appears at the top of Q
 To add a title bar, use the following code.
 
 ```java
-template.setTitle("My Title", 0.3f);
+QCircleTitle mTitle;
+mTitle = new QCircleTitle(this, "My Title");
 ```
 
 The first parameter is the text which appears as the title bar, the second parameter is a ratio of title bar's height. The ratio of title bar height refers to the ratio between the occupied height by the title bar and the entire height of QuickCircle. If this value is not entered, then the default value of 20% is used (LG QCircle UI/UX guide presents this value). 
