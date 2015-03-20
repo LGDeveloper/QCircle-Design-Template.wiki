@@ -255,5 +255,5 @@ dialog.show(MainActivity.this, template);
 
 `QCircleDialog` has various modes. Set the mode of your dialog using `setMode`, and then the basic buttons will appear depending on the mode. Functions for buttons can be modified if you want. For detailed information, see API references.
 
-> QCircleDialog is contributed by Yoav Stan ([+YoavSternberg](https://plus.google.com/+YoavSternberg)). Thank him.
+> QCircleDialog is contributed by Yoav Stan ([+YoavSternberg](https://plus.google.com/+YoavSternberg)). Thanks to Yoav.
 > You can also provide your component to QCircle Design Template. See Contributing to QCircle Design Template.
