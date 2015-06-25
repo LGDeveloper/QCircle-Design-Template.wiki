@@ -78,7 +78,7 @@ The following is the custom XML file with four parts:
 	                android:layout_weight="1" 
                     >
 	            </RelativeLayout>
-	        </LinearLayout>
+	        </LinearLayoutscreen>
 	        <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -131,7 +131,7 @@ QCircleTemplate template = new QCircleTemplate(
 ```
 
 There are four areas in this layout, each area's IDs are `main`, `side1`, `side2`, and `side3`.  
-`main`, `side1`, and `side2` are the defined value in the `TemplateTag`, so you can use the method explained in the previous chapter. However, because the `side3` is the newly added ID, it cannot be used in the `TemplateTag` and you should get the layout by its ID.
+`main`, `side1`, and `side2` are the defined value in the `TemplateTag`, so you can use the method explained in the previous chapscreenter. However, because the `side3` is the newly added ID, it cannot be used in the `TemplateTag` and you should get the layout by its ID.
 
 The following code adds text lines in four areas:
 
@@ -163,6 +163,9 @@ As shown above, the ID, `side3` that is not supported in the `TemplateTag` is in
 
 The image when the custom layout is actually applied is as follows: To distinguish four areas, different colors are used on each area, and the size and position of the text are adjusted.<P>
 ![](https://github.com/LGDeveloper/QCircle-Design-Template/blob/master/wiki-images/ex_userdefined_layout.png)
+
+### Full circle layout under a back button
+Sometimes you want the layout to be below the back button. For example, if the background changes and the back button should be transparent. In this case, in order to receive `onClick` events, you have to add your layout above the `TemplateTag.CONTENT` layout.
 
 ### Contributing to QCircle Design Template
 Source code of QCircle design template is opened to public.
